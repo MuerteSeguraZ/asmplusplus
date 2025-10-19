@@ -94,7 +94,7 @@ def parse(tokens):
                 instructions.append(IOOp(instr, port_val, reg_val))
 
             # Jumps
-            elif instr in ["JMP","JE","JNE","JG","JL","JGE","JLE","CALL"]:
+            elif instr in ["JMP","JE","JNE","JNZ","JG","JL","JGE","JLE","CALL","JFP"]:
                 label_val = tokens[i+1][1]
                 instructions.append(JumpOp(instr, label_val))
                 i += 2
@@ -109,7 +109,6 @@ def parse(tokens):
             elif instr == "HLT":
                 instructions.append(Hlt())
                 i += 1
-
             # Interrupts
             elif instr == "INT":
                 number = int(tokens[i+1][1])

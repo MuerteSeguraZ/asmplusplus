@@ -64,36 +64,50 @@ class Interpreter:
     # Execution helpers
     # -----------------
     def execute_unary(self, instr: UnaryOp):
-        val = self.get_value(instr.dest, instr.indirect)
-        if instr.op == "INC":
-            val += 1
-        elif instr.op == "DEC":
-            val -= 1
-        elif instr.op == "NOT":
-            val = ~val
-        elif instr.op == "PUSH":
-            self.stack.append(val)
-            return
-        elif instr.op == "POP":
-            val = self.stack.pop()
-        self.set_value(instr.dest, val, instr.indirect)
+      val = self.get_value(instr.dest, instr.indirect)
+      if instr.op == "INC":
+        val += 1
+        self.flags["Z"] = int(val == 0)
+        self.flags["N"] = int(val < 0)
+      elif instr.op == "DEC":
+        val -= 1
+        self.flags["Z"] = int(val == 0)
+        self.flags["N"] = int(val < 0)
+      elif instr.op == "NOT":
+          val = ~val
+      elif instr.op == "PUSH":
+        self.stack.append(val)
+        return
+      elif instr.op == "POP":
+        val = self.stack.pop()
+        self.flags["Z"] = int(val == 0)
+        self.flags["N"] = int(val < 0)
+      self.set_value(instr.dest, val, instr.indirect)
 
     def execute_binary(self, instr: BinaryOp):
         src_val = self.get_value(instr.src, instr.src_indirect)
         dest_val = self.get_value(instr.dest, instr.dest_indirect)
 
         if instr.op == "MOV":
-          if dest_val is not None and isinstance(dest_val, list) and not isinstance(src_val, list):
-            src_val = [src_val,0,0,0]
-          dest_val = src_val
+            if dest_val is not None and isinstance(dest_val, list) and not isinstance(src_val, list):
+                src_val = [src_val,0,0,0]
+            dest_val = src_val
         elif instr.op == "ADD":
             dest_val += src_val
+            self.flags["Z"] = int(dest_val == 0)
+            self.flags["N"] = int(dest_val < 0)
         elif instr.op == "SUB":
             dest_val -= src_val
+            self.flags["Z"] = int(dest_val == 0)
+            self.flags["N"] = int(dest_val < 0)
         elif instr.op == "MUL":
             dest_val *= src_val
+            self.flags["Z"] = int(dest_val == 0)
+            self.flags["N"] = int(dest_val < 0)
         elif instr.op == "DIV":
             dest_val //= src_val
+            self.flags["Z"] = int(dest_val == 0)
+            self.flags["N"] = int(dest_val < 0)
         elif instr.op == "AND":
             dest_val &= src_val
         elif instr.op == "OR":
@@ -193,6 +207,8 @@ class Interpreter:
             self.pc = self.labels[instr.label]-1
         elif instr.op == "JNE" and not self.flags["Z"]:
             self.pc = self.labels[instr.label]-1
+        elif instr.op == "JNZ" and not self.flags["Z"]:
+           self.pc = self.labels[instr.label]-1
         elif instr.op == "JG" and not self.flags["Z"] and not self.flags["N"]:
             self.pc = self.labels[instr.label]-1
         elif instr.op == "JL" and self.flags["N"]:
@@ -201,6 +217,10 @@ class Interpreter:
             self.pc = self.labels[instr.label]-1
         elif instr.op == "JLE" and (self.flags["N"] or self.flags["Z"]):
             self.pc = self.labels[instr.label]-1
+        elif instr.op == "JFP":
+            jump = any(self.registers[f"F{i}"]["value"] > 0 for i in range(8))
+            if jump:
+                self.pc = self.labels[instr.label] - 1
         elif instr.op == "CALL":
             self.stack.append(self.pc)
             self.pc = self.labels[instr.label]-1

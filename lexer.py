@@ -6,7 +6,7 @@ INSTRUCTIONS = [
     "DIVF","ADDF","SUBF","MULF",
     "VADD","VSUB","VMUL","VDOT",
     "CMOV","ALLOC","FREE","COPY","SET",
-    "IN","OUT","JMP","JE","JNE","JG","JL","JGE","JLE","CALL","RET","INT","IRET"
+    "IN","OUT","JMP","JE","JNE","JNZ","JG","JL","JGE","JLE","JFP","CALL","RET","INT","IRET"
 ]
 
 TOKEN_SPEC = [
