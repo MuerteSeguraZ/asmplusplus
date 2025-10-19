@@ -1,0 +1,31 @@
+PC=0: BinaryOp(op='MOV', dest='R0:int32', src='10', dest_indirect=False, src_indirect=False)
+PC=1: BinaryOp(op='MOV', dest='R1:int32', src='20', dest_indirect=False, src_indirect=False)
+PC=2: BinaryOp(op='ADD', dest='R0:int32', src='R1:int32', dest_indirect=False, src_indirect=False)
+PC=3: BinaryOp(op='MOV', dest='F0:float', src='3.14', dest_indirect=False, src_indirect=False)
+PC=4: BinaryOp(op='MOV', dest='F1:float', src='2.0', dest_indirect=False, src_indirect=False)
+PC=5: FloatOp(op='ADDF', dest='F0:float', src='F1:float')
+PC=6: BinaryOp(op='MOV', dest='V0', src='1', dest_indirect=False, src_indirect=False)
+PC=7: BinaryOp(op='MOV', dest='V1', src='2', dest_indirect=False, src_indirect=False)
+PC=8: BinaryOp(op='MOV', dest='V2', src='3', dest_indirect=False, src_indirect=False)
+PC=9: VectorOp(op='VADD', dest='V3', src1='V0', src2='V1')
+PC=10: BinaryOp(op='MOV', dest='S0', src='100', dest_indirect=False, src_indirect=False)
+PC=11: UnaryOp(op='PUSH', dest='S0', indirect=False)
+PC=12: UnaryOp(op='POP', dest='S1', indirect=False)
+PC=13: BinaryOp(op='MOV', dest='R2:int32', src='5', dest_indirect=False, src_indirect=False)
+PC=14: ConditionalMoveOp(dest='R3:int32', src='R2:int32', condition='R2')
+PC=15: MemoryOp(op='ALLOC', segment='HEAP', args=['64', '0', '0'])
+Allocated 0 units at HEAP[0]
+PC=16: MemoryOp(op='STORE', segment='HEAP', args=['10', 'R0:int32'])
+Stored 30 at HEAP[10]
+PC=17: MemoryOp(op='LOAD', segment='HEAP', args=['10', 'R4:int32'])
+PC=18: BinaryOp(op='MOV', dest='R5:int32', src='123', dest_indirect=False, src_indirect=False)
+PC=19: IOOp(op='OUT', port=16, reg='R5')
+Port 16 written with 123
+PC=20: BinaryOp(op='MOV', dest='R6:int32', src='0', dest_indirect=False, src_indirect=False)
+PC=21: IOOp(op='IN', port=16, reg='R6')
+PC=22: Interrupt(op='INT', number=0)
+--- Final State ---
+Flags: {'Z': 0, 'N': 0, 'C': 0, 'O': 0}
+Memory: {'DATA': {}, 'CODE': {}, 'STACK': {}, 'HEAP': {0: [], 10: 30}}
+Ports: {16: 123}
+Stack: []
