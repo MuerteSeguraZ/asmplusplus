@@ -3,7 +3,7 @@
 git add --all
 
 set "MSG=%~1"
-if "%MSG%"=="" set "MSG=bunch of new stuff"
+if "%MSG%"=="" set "MSG=runner (asmplusplus)"
 
 git status
 

@@ -1,0 +1,63 @@
+; -----------------------
+; AssemblyPlusPlus Demo
+; -----------------------
+
+MOV R0:int32, 5
+MOV R1:int32, 10
+ADD R0:int32, R1:int32
+SUB R1:int32, R0:int32
+MUL R0:int32, R1:int32
+DIV R1:int32, R0:int32
+
+CMP R0:int32, R1:int32
+JGE greater_or_equal
+MOV R2:int32, 0
+JMP end_cmp
+Label greater_or_equal:
+MOV R2:int32, 1
+Label end_cmp:
+
+MOV F0:float, 3.14
+MOV F1:float, 2.0
+ADDF F0:float, F1:float
+SUBF F1:float, F0:float
+MULF F0:float, F1:float
+DIVF F1:float, F0:float
+
+VADD V0, V1, V2
+VSUB V2, V0, V1
+VMUL V1, V0, V2
+VDOT R3:int32, V0, V1
+
+ALLOC HEAP, 5
+STORE INT 0, R0
+LOAD R4:int32, INT 0
+STORE INT 1, F0
+LOAD F2:float, INT 1
+
+PUSH R0
+POP R5
+INC R5
+DEC R5
+NOT R5
+
+MOV R6:int32, 1
+MOV R7:int32, 2
+SHL R6:int32, R7:int32
+SHR R6:int32, R7:int32
+ROL R6:int32, R7:int32
+ROR R6:int32, R7:int32
+
+CMP R6:int32, R7:int32
+JNZ skip_label
+MOV R0:int32, 123
+Label skip_label:
+
+IN 0, R0
+OUT 1, R1
+
+MOV R0:int32, 50
+CMOV R1:int32, 200, R0:int32
+
+NOP
+HLT

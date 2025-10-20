@@ -174,8 +174,10 @@ class Interpreter:
       args = [a for a in instr.args if a != ',']
 
       if instr.op == "ALLOC":
-        segment = instr.segment  # use the segment stored in the MemoryOp
-        size = int(args[1])      # size is the first numeric argument
+        segment = instr.segment or "HEAP"
+        if len(args) == 0:
+            raise ValueError("ALLOC requires at least a size argument")
+        size = int(args[0]) if args[0].isdigit() else int(args[1]) if len(args) > 1 else 1
         addr = len(self.memory[segment])
         self.memory[segment][addr] = [0] * size
         print(f"Allocated {size} units at {segment}[{addr}]")
